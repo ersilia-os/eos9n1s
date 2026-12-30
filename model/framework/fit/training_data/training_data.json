@@ -1,0 +1,28 @@
+{
+  "eos_id": "eos9n1s",
+  "slug": "hemozoin-inhibition-physchem",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "unreleased",
+  "caveat": "The authors fitted the equation on 285 compounds of a screening library and never published the list. They used ChemSpider properties and the model uses RDKit, so its scores can differ from the paper. Ersilia only copied the equation: nothing was trained here.",
+  "licence_note": "No data is stored, so no licence is recorded.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "tmm_proba",
+      "status": "unreleased",
+      "reason_code": "not_released",
+      "reason": "Logistic regression with three properties, fitted by Huy et al. on compounds of the Core Library of the University of Tokyo (9,600 compounds). The paper gives the equation, but no structures, names or labels of these compounds.",
+      "label_type": "binarised",
+      "label_rule": "1 = above the DMSO control by more than 3 standard deviations in the hemozoin formation assay, with a sigmoid dose-response curve and IC50 < 200 uM; 0 = no activity in the assay",
+      "cut_chosen_by": "authors",
+      "dataset_url": "https://doi.org/10.1128/aac.01607-16",
+      "evidence": "Full text of the paper, accepted version in the repository of Nagasaki University (https://nagasaki-u.repo.nii.ac.jp/records/2246): Materials and Methods, Results, Tables 1 and 2. The equation in main.py has the same four coefficients as the paper.",
+      "confidence": "high",
+      "note": "The data has 224 hits and 199 inactive compounds drawn at random from the same screen. A random 70% trained the equation (285 compounds) and 30% tested it (121); the other 17 probably had a missing property. A 2021 paper (doi 10.1186/s12936-021-03775-2, CC BY) shows the structures of 21 of the hits, not enough to rebuild the data. The authors took the properties from ChemSpider; the model computes them with RDKit. The supplement is on ResearchGate and was not opened; the paper cites it only for plate maps and dose-response curves."
+    }
+  ]
+}
